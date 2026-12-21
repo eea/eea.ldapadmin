@@ -8,8 +8,8 @@ from eea.ldapadmin.constants import LDAP_DISK_STORAGE
 def init():
     ''' configure logger for several objects '''
     names = ['nfp_nrc', 'orgs_editor', 'roles_editor', 'users_admin']
-    if LDAP_DISK_STORAGE:
-        os.makedirs(LDAP_DISK_STORAGE, exist_ok=True)
+    if LDAP_DISK_STORAGE and not os.path.isdir(LDAP_DISK_STORAGE):
+        os.makedirs(LDAP_DISK_STORAGE)
 
     for name in names:
         LOG_FILENAME = os.path.join(LDAP_DISK_STORAGE, '%s.log' % name)
